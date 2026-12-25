@@ -1,0 +1,8 @@
+# Local tooling
+.claude/
+.specstory/
+.cursorindexingignore
+.playwright-mcp/
+
+# macOS
+.DS_Store
