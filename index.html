@@ -2,340 +2,216 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kanwar Gill - Full Stack Software Engineer & Ontario Certified Teacher">
-    <title>Kanwar Gill | Software Engineer</title>
-    <link rel="shortcut icon" type="image/png" href="img/favicon-16x16.png">
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kanwar Gill | Backend &amp; Data Platform Engineer</title>
+    <meta name="description" content="Kanwar Gill is a backend and data platform engineer in Toronto, building catalog systems at Instacart. Previously SSENSE and TD Bank. Ontario Certified Teacher.">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="canonical" href="https://kanwargill.ca/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kanwargill.ca/">
+    <meta property="og:title" content="Kanwar Gill | Backend &amp; Data Platform Engineer">
+    <meta property="og:description" content="Backend and data platforms at scale. Currently building catalog systems at Instacart.">
+    <link rel="icon" type="image/png" href="img/favicon-16x16.png">
+    <script>
+        // Hide the intro only when it is about to be animated, and never for more than 3 seconds.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('boot');
+            setTimeout(function () { document.documentElement.classList.remove('boot'); }, 3000);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" integrity="sha384-UHVs9mYuuHHEbb0uaj7lbTD4NacAS/SojrIA22Suvx/scxF+a/RqCKE6+N5y7KV7" crossorigin="anonymous"></script>
+    <script defer src="site.js"></script>
 </head>
 <body>
-    <div class="scanlines"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scanlines" aria-hidden="true"></div>
 
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-        <span>↑</span>
-    </button>
-
-    <div class="container">
-        <!-- Header/Nav -->
-        <nav class="terminal-nav">
-            <span class="nav-prompt">kanwar@portfolio:~$</span>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#home" class="nav-link">home</a>
-                <a href="#about" class="nav-link">about</a>
-                <a href="#experience" class="nav-link">experience</a>
-                <a href="#contact" class="nav-link">contact</a>
-            </div>
+    <header class="nav">
+        <a class="nav-prompt" href="#home">kanwar@portfolio:~$</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main">
+            <a href="#about">about</a>
+            <a href="#impact">impact</a>
+            <a href="#experience">experience</a>
+            <a href="#education">education</a>
+            <a href="#contact">contact</a>
         </nav>
+    </header>
 
-        <!-- Hero Section -->
+    <main id="main">
         <section id="home" class="hero">
-            <h1 class="glitch" data-text="KANWAR GILL">KANWAR GILL</h1>
-            <p class="subtitle">
-                <span class="accent-cyan">Engineering (SWE)</span> |
-                <span class="accent-purple">Teaching (OCT)</span>
-            </p>
-            <div class="terminal-line">
-                <span class="prompt">$</span> <span class="command typing">whoami</span>
+            <p class="cmd" data-hero-cmd><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">whoami</span></span></p>
+            <h1 aria-label="Kanwar Gill"><span aria-hidden="true">KANWAR</span> <span aria-hidden="true">GILL</span></h1>
+            <div class="hero-out">
+                <p class="role" data-boot>Backend &amp; Data Platform Engineer</p>
+                <p class="lead" data-boot>I build the systems that keep catalog data correct at Instacart. I&rsquo;m also an Ontario Certified Teacher.</p>
+                <p class="actions" data-boot>
+                    <a class="button primary" href="/assets/Kanwar-Gill-Resume.pdf">open resume.pdf</a>
+                    <a class="button" href="#contact">contact</a>
+                </p>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="section">
-            <h2 class="section-title">
-                <span class="prompt">$</span> cat about.txt
-            </h2>
-            <div class="content-box">
-                <p>Full-Stack Software Engineer with <span class="accent-yellow">8+ years</span> of experience specializing in e-commerce and banking domains.</p>
-
-                <p>Currently building at <span class="accent-cyan">Instacart</span>, previously at <span class="accent-purple">SSENSE</span> and <span class="accent-green">TD Bank</span>.</p>
-
-                <div class="tech-stack">
-                    <h3><span class="prompt">$</span> ls tech_stack/</h3>
-                    <div class="tech-grid">
-                        <div class="tech-item">
-                            <span class="tech-label accent-cyan">Languages:</span>
-                            <span>TypeScript, JavaScript, Python, Java, PHP, Ruby</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-purple">Frontend:</span>
-                            <span>Vue.js, React, Node.js</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-green">Backend:</span>
-                            <span>Ruby on Rails, Microservices, Serverless, AWS Lambda, Sidekiq</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-yellow">Data & Streaming:</span>
-                            <span>Apache Airflow, Apache Flink, ETL Pipelines</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-orange">Infrastructure:</span>
-                            <span>Docker, Kubernetes, AWS, Datadog</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-pink">Databases:</span>
-                            <span>PostgreSQL, MongoDB, MySQL, DynamoDB, Redis</span>
-                        </div>
-                        <div class="tech-item">
-                            <span class="tech-label accent-cyan">AI Tools:</span>
-                            <span>Cursor, Claude, Gemini, Gumloop, NotebookLM</span>
-                        </div>
-                    </div>
+        <section id="about">
+            <h2 aria-label="About"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat about.txt</span></span></h2>
+            <div class="about-grid">
+                <div class="prose" data-print>
+                    <p>I&rsquo;m a software engineer in Toronto with 7+ years across e-commerce and fintech, taking backend and data platforms from technical design through production.</p>
+                    <p>Today that means the item catalog at <strong>Instacart</strong>. Before that I worked on orders and returns at <strong>SSENSE</strong>, and on delivery pipelines at <strong>TD Bank</strong>.</p>
+                    <p>In between, I took two years to earn a Master of Teaching.</p>
                 </div>
+                <dl class="stack" data-print>
+                    <div><dt>languages</dt><dd>Ruby, Python, SQL, Scala, TypeScript, Java</dd></div>
+                    <div><dt>backend</dt><dd>Ruby on Rails, Node.js, Kafka, Temporal, gRPC</dd></div>
+                    <div><dt>data</dt><dd>Snowflake, Airflow, Flink, PostgreSQL, MySQL, DynamoDB, MongoDB, Redis</dd></div>
+                    <div><dt>cloud</dt><dd>AWS, Docker, Kubernetes, Datadog</dd></div>
+                    <div><dt>frontend</dt><dd>Vue.js, React</dd></div>
+                    <div><dt>ai</dt><dd>Claude Code, MCP, Cursor</dd></div>
+                </dl>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="section">
-            <h2 class="section-title">
-                <span class="prompt">$</span> cat experience.log
-            </h2>
+        <section id="impact">
+            <h2 aria-label="Impact"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">diff before after</span></span></h2>
+            <p class="section-note">Three things I made smaller. Bars are to scale, except 119M, which would be too thin to see.</p>
+            <ul class="diffs">
+                <li class="diff" style="--after: 0.03472">
+                    <h3>Nightly scan-code generation <span>Instacart</span></h3>
+                    <div class="bar before"><span class="sign" aria-hidden="true">-</span><span class="track"><i></i></span><span class="value"><span class="sr">Before: </span>12 min</span></div>
+                    <div class="bar after"><span class="sign" aria-hidden="true">+</span><span class="track"><i></i></span><span class="value"><span class="sr">After: </span><span data-count="720,25" data-format="time">25 sec</span></span></div>
+                </li>
+                <li class="diff" style="--after: 0.00119">
+                    <h3>Rows produced by one pipeline join <span>Instacart</span></h3>
+                    <div class="bar before"><span class="sign" aria-hidden="true">-</span><span class="track"><i></i></span><span class="value"><span class="sr">Before: </span>100B+</span></div>
+                    <div class="bar after"><span class="sign" aria-hidden="true">+</span><span class="track"><i></i></span><span class="value"><span class="sr">After: </span><span data-count="100000,119" data-format="rows">119M</span></span></div>
+                </li>
+                <li class="diff" style="--after: 0.3">
+                    <h3>Push-to-deploy time <span>TD Bank</span></h3>
+                    <div class="bar before"><span class="sign" aria-hidden="true">-</span><span class="track"><i></i></span><span class="value"><span class="sr">Before: </span>100%</span></div>
+                    <div class="bar after"><span class="sign" aria-hidden="true">+</span><span class="track"><i></i></span><span class="value"><span class="sr">After: </span><span data-count="100,30" data-format="percent">30%</span></span></div>
+                </li>
+            </ul>
+        </section>
 
-            <div class="experience-item">
-                <div class="job-header">
-                    <span class="company accent-cyan">Instacart</span>
-                    <span class="period accent-purple">July 2024 - Present</span>
+        <section id="experience">
+            <h2 aria-label="Experience"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">git log --graph</span></span></h2>
+            <div class="log-layout">
+                <div class="log-side" aria-hidden="true">
+                    <p class="side-years" id="side-years">2024 - now</p>
+                    <p class="side-ref" id="side-ref">main</p>
                 </div>
-                <div class="job-title accent-yellow">Software Engineer - Catalog Team</div>
-                <ul class="job-details">
-                    <li>Managing 2.5B+ items catalog for storefront and shopper apps</li>
-                    <li>Partnering with 600+ retailers for data optimization</li>
-                    <li>Advanced data processing and self-healing systems</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="job-header">
-                    <span class="company accent-purple">SSENSE</span>
-                    <span class="period accent-cyan">Jan 2021 - July 2024</span>
-                </div>
-                <div class="job-title accent-green">Software Engineer II & III</div>
-                <ul class="job-details">
-                    <li>Designed & deployed scalable microservices</li>
-                    <li>Built serverless applications on AWS</li>
-                    <li>Tech: TypeScript, Node, Vue, PHP, Docker, Kubernetes</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="job-header">
-                    <span class="company accent-orange">University of Toronto</span>
-                    <span class="period accent-pink">Sept 2018 - Dec 2020</span>
-                </div>
-                <div class="job-title accent-cyan">Computer Science Teaching Assistant</div>
-                <ul class="job-details">
-                    <li>TA for 10+ courses including Programming Languages, Systems Programming, Databases</li>
-                    <li>Taught Discrete Mathematics, Linear Algebra, and Intro CS courses</li>
-                    <li>Supported hundreds of students across multiple campuses</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="job-header">
-                    <span class="company accent-yellow">OISE - University of Toronto</span>
-                    <span class="period accent-green">Sept 2018 - April 2019</span>
-                </div>
-                <div class="job-title accent-purple">Graduate Research Assistant</div>
-                <ul class="job-details">
-                    <li>Provided technical leadership on Talk2Me Jr. web application for elementary reading assessment</li>
-                    <li>Collaborated with research and technical teams to define requirements</li>
-                    <li>Mentored researchers through documentation and technical meetings</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="job-header">
-                    <span class="company accent-green">TD Bank</span>
-                    <span class="period accent-yellow">July 2016 - Aug 2018</span>
-                </div>
-                <div class="job-title accent-pink">Software Engineer | DevOps Specialist</div>
-                <ul class="job-details">
-                    <li>Built CI/CD pipeline from scratch (70% time savings)</li>
-                    <li>Python/Bash automation for Bitbucket APIs</li>
-                    <li>ReactJS & .NET stack development</li>
-                </ul>
+                <ol class="log" id="log">
+                    <li class="commit" data-lane="main" data-years="2024 - now">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Jul 2024 - Present <span class="ref">HEAD -&gt; main</span></p>
+                        <h3>Instacart</h3>
+                        <p class="job">Software Engineer II, Catalog</p>
+                        <ul>
+                            <li>Led the design and delivery of the Catalog Self-Healing platform, which validates and corrects scan codes automatically and cut manual overrides by 20%+.</li>
+                            <li>Redesigned core catalog pipelines, removing a query join explosion.</li>
+                            <li>Led configurable products for multipacks and custom cakes across web, iOS and Android.</li>
+                            <li>Built AI investigation tools for catalog data that teams use from Cursor and Slack.</li>
+                        </ul>
+                    </li>
+                    <li class="commit" data-lane="main" data-years="2021 - 2024">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Jan 2021 - Jul 2024</p>
+                        <h3>SSENSE</h3>
+                        <p class="job">Software Engineer III</p>
+                        <ul>
+                            <li>Led Subsidized Returns from design to launch, cutting Hong Kong customer return costs by 30%.</li>
+                            <li>Led the order management integration, moving off legacy systems under live traffic.</li>
+                            <li>Mentored engineers and sustained 95% test coverage.</li>
+                        </ul>
+                    </li>
+                    <li class="commit merge" data-lane="main" data-years="2020" id="merge">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Dec 2020</p>
+                        <h3>Merge branch &lsquo;teaching&rsquo;</h3>
+                        <p class="job">Back to software, with a Master of Teaching</p>
+                    </li>
+                    <li class="commit" data-lane="teaching" data-years="2018 - 2020">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Sep 2018 - Dec 2020 <span class="ref">teaching</span></p>
+                        <h3>University of Toronto</h3>
+                        <p class="job">Computer Science Teaching Assistant</p>
+                        <ul>
+                            <li>Supported 10+ courses, including programming languages, systems programming and databases.</li>
+                            <li>Taught discrete mathematics, linear algebra and introductory computer science.</li>
+                        </ul>
+                    </li>
+                    <li class="commit" data-lane="teaching" data-years="2018 - 2019">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Sep 2018 - Apr 2019 <span class="ref">teaching</span></p>
+                        <h3>OISE, University of Toronto</h3>
+                        <p class="job">Graduate Research Assistant</p>
+                        <ul>
+                            <li>Technical lead on Talk2Me Jr., a web app for assessing elementary reading.</li>
+                        </ul>
+                    </li>
+                    <li class="commit" data-lane="main" data-years="2016 - 2018" id="fork">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">Jul 2016 - Aug 2018</p>
+                        <h3>TD Bank</h3>
+                        <p class="job">Software Engineer, DevOps Specialist</p>
+                        <ul>
+                            <li>Built the CI/CD pipeline from the ground up for front-end and back-end teams.</li>
+                            <li>Automated Bitbucket administration with Python and Bash, cutting manual work by 40%.</li>
+                        </ul>
+                    </li>
+                    <li class="commit" data-lane="main" data-years="2013 - 2015">
+                        <span class="node" aria-hidden="true"></span>
+                        <p class="meta">May 2013 - Apr 2015</p>
+                        <h3>IBM</h3>
+                        <p class="job">Software Developer</p>
+                        <ul>
+                            <li>Rebuilt internal documentation tools, with 90% faster page renders.</li>
+                        </ul>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <h2 class="section-title">
-                <span class="prompt">$</span> cat education.txt
-            </h2>
-            <div class="content-box">
-                <div class="education-item">
-                    <div class="degree accent-cyan">Master of Teaching</div>
-                    <div class="school">Ontario Institute for Studies in Education (OISE)</div>
-                    <ul>
-                        <li>Focus: Mathematics & Computer Science</li>
-                        <li><span class="accent-yellow">Ontario Certified Teacher (OCT)</span></li>
-                    </ul>
+        <section id="education">
+            <h2 aria-label="Education"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat education.txt</span></span></h2>
+            <div class="degrees" data-print>
+                <div>
+                    <p class="meta">2018 - 2020</p>
+                    <h3>Master of Teaching</h3>
+                    <p>University of Toronto (OISE)<br>Computer Science &amp; Mathematics<br>Ontario Certified Teacher</p>
                 </div>
-                <div class="education-item">
-                    <div class="degree accent-purple">Bachelor of Computer Science</div>
-                    <div class="school">University of Toronto</div>
-                    <ul>
-                        <li>Specialist Co-op Program</li>
-                        <li>Dean's List, TA for 10+ courses</li>
-                    </ul>
+                <div>
+                    <p class="meta">2010 - 2016</p>
+                    <h3>HBSc, Computer Science Specialist</h3>
+                    <p>University of Toronto<br>High Distinction, Co-op</p>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <h2 class="section-title">
-                <span class="prompt">$</span> cat contact.sh
-            </h2>
-            <div class="content-box">
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <span class="contact-label accent-cyan">EMAIL:</span>
-                        <a href="mailto:contact@kanwargill.ca" class="accent-yellow">contact@kanwargill.ca</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-label accent-green">LOCATION:</span>
-                        <span class="accent-cyan">Toronto, Ontario, Canada</span>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <h3><span class="prompt">$</span> ls -la social/</h3>
-                    <div class="links-grid">
-                        <a href="https://github.com/KanwarGill" target="_blank" class="social-link accent-cyan">
-                            <span class="prompt">→</span> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/gillkanwar/" target="_blank" class="social-link accent-purple">
-                            <span class="prompt">→</span> LinkedIn
-                        </a>
-                        <a href="https://stackoverflow.com/users/2913563/kanwarg" target="_blank" class="social-link accent-yellow">
-                            <span class="prompt">→</span> Stack Overflow
-                        </a>
-                        <a href="/assets/Kanwar-Gill-Resume.pdf" target="_blank" class="social-link accent-pink">
-                            <span class="prompt">→</span> Download Resume
-                        </a>
-                    </div>
-                </div>
+        <section id="contact">
+            <h2 aria-label="Contact"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">./contact.sh</span></span></h2>
+            <div data-print>
+                <p class="email"><a href="mailto:contact@kanwargill.ca">contact@kanwargill.ca</a></p>
+                <ul class="links">
+                    <li><a href="https://www.linkedin.com/in/gillkanwar/">LinkedIn</a></li>
+                    <li><a href="https://github.com/KanwarGill">GitHub</a></li>
+                    <li><a href="https://stackoverflow.com/users/2913563/kanwarg">Stack Overflow</a></li>
+                    <li><a href="/assets/Kanwar-Gill-Resume.pdf">Resume (PDF)</a></li>
+                </ul>
             </div>
         </section>
+    </main>
 
-        <!-- Footer -->
-        <footer class="terminal-footer">
-            <div class="footer-line">
-                <span class="prompt">$</span>
-                <span class="command">echo "Copyright © 2026 Kanwar Gill"</span>
-            </div>
-            <div class="footer-output accent-cyan">
-                Copyright © 2026 Kanwar Gill
-            </div>
-        </footer>
-    </div>
-
-    <script>
-        // Easter Egg: Time-based themes
-        function checkTimeBasedTheme() {
-            const now = new Date();
-            const hour = now.getHours();
-            const minute = now.getMinutes();
-
-            // Leet time easter egg (1:37 AM or PM)
-            if ((hour === 1 || hour === 13) && minute === 37) {
-                document.body.classList.add('leet-mode');
-                console.log('%c1337 MODE ACTIVATED', 'color: #00ff00; font-size: 20px; font-weight: bold;');
-            } else {
-                document.body.classList.remove('leet-mode');
-            }
-
-            // Late night hacker mode (11 PM - 5 AM)
-            if (hour >= 23 || hour < 5) {
-                document.body.classList.add('night-mode');
-                console.log('%cLATE NIGHT HACKER MODE', 'color: #00ff00; font-size: 16px; font-weight: bold;');
-            } else {
-                document.body.classList.remove('night-mode');
-            }
-        }
-
-        // Check on load and every minute
-        checkTimeBasedTheme();
-        setInterval(checkTimeBasedTheme, 60000);
-
-        // Hamburger menu toggle
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        const nav = document.querySelector('.terminal-nav');
-
-        // Set nav height for mobile menu positioning
-        function updateNavHeight() {
-            const navHeight = nav.offsetHeight;
-            document.documentElement.style.setProperty('--nav-height', `${navHeight}px`);
-        }
-
-        updateNavHeight();
-        window.addEventListener('resize', updateNavHeight);
-
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!nav.contains(e.target) && navLinks.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            }
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const navHeight = document.querySelector('.terminal-nav').offsetHeight;
-                    const targetPosition = target.offsetTop - navHeight - 20;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Scroll to top button
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.classList.add('visible');
-            } else {
-                scrollToTopBtn.classList.remove('visible');
-            }
-        });
-
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    </script>
+    <footer>
+        <p>&copy; 2027 Kanwar Gill. Toronto, Ontario.</p>
+    </footer>
 </body>
 </html>
