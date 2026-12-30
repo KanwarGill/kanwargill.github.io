@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="clean">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,21 @@
     <meta property="og:description" content="Backend and data platforms at scale. Currently building catalog systems at Instacart.">
     <link rel="icon" type="image/png" href="img/favicon-16x16.png">
     <script>
+        // Two versions of the page. A ?v= link wins, then the visitor's last version, then a coin flip.
+        (function () {
+            var versions = ['clean', 'terminal'];
+            var root = document.documentElement;
+            var known = function (v) { return versions.indexOf(v) > -1 ? v : null; };
+            var saved = null;
+            try { saved = localStorage.getItem('version'); } catch (e) { /* storage blocked */ }
+            var pick = known(new URLSearchParams(location.search).get('v')) || known(saved) ||
+                versions[Math.floor(Math.random() * versions.length)];
+            try { localStorage.setItem('version', pick); } catch (e) { /* storage blocked */ }
+            root.classList.remove('clean');
+            root.classList.add(pick);
+            if (pick === 'clean') document.querySelector('meta[name="theme-color"]').content = '#ffd23f';
+        }());
+
         // Hide the intro only when it is about to be animated, and never for more than 3 seconds.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.documentElement.classList.add('boot');
@@ -21,7 +36,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
@@ -33,36 +48,37 @@
     <div class="scanlines" aria-hidden="true"></div>
 
     <header class="nav">
-        <a class="nav-prompt" href="#home">kanwar@portfolio:~$</a>
+        <a class="nav-prompt" href="#home"><span class="t">kanwar@portfolio:~$</span><span class="c">Kanwar Gill</span></a>
         <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
         </button>
         <nav class="nav-links" id="nav-links" aria-label="Main">
-            <a href="#about">about</a>
-            <a href="#work">work</a>
-            <a href="#impact">impact</a>
-            <a href="#experience">experience</a>
-            <a href="#education">education</a>
-            <a href="#contact">contact</a>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#impact">Impact</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
         </nav>
+        <button class="switch" hidden><span class="t" aria-hidden="true">Aa</span><span class="c" aria-hidden="true">&gt;_</span></button>
     </header>
 
     <main id="main">
         <section id="home" class="hero">
             <p class="cmd" data-hero-cmd><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">whoami</span></span></p>
-            <h1 aria-label="Kanwar Gill"><span aria-hidden="true">KANWAR</span> <span aria-hidden="true">GILL</span></h1>
+            <h1 aria-label="Kanwar Gill"><span aria-hidden="true">Kanwar</span> <span aria-hidden="true">Gill</span></h1>
             <div class="hero-out">
                 <p class="role" data-boot>Backend &amp; Data Platform Engineer</p>
                 <p class="lead" data-boot>I build the systems that keep catalog data correct at Instacart. I&rsquo;m also an Ontario Certified Teacher.</p>
                 <p class="actions" data-boot>
-                    <a class="button primary" href="/assets/Kanwar-Gill-Resume.pdf">open resume.pdf</a>
-                    <a class="button" href="#contact">contact</a>
+                    <a class="button primary" href="/assets/Kanwar-Gill-Resume.pdf"><span class="t">open resume.pdf</span><span class="c">View resume</span></a>
+                    <a class="button" href="#contact"><span class="t">contact</span><span class="c">Contact me</span></a>
                 </p>
             </div>
         </section>
 
         <section id="about">
-            <h2 aria-label="About"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat about.txt</span></span></h2>
+            <h2 aria-label="About"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat about.txt</span></span></span><span class="c">About</span></h2>
             <div class="about-grid">
                 <div class="prose" data-print>
                     <p>I&rsquo;m a software engineer in Toronto with 7+ years across e-commerce and fintech, taking backend and data platforms from technical design through production.</p>
@@ -75,15 +91,15 @@
                     <div><dt>data</dt><dd>Snowflake, Airflow, Flink, PostgreSQL, MySQL, DynamoDB, MongoDB, Redis, Supabase</dd></div>
                     <div><dt>cloud</dt><dd>AWS, Google Cloud, Vercel, Docker, Kubernetes, Datadog, PostHog</dd></div>
                     <div><dt>frontend</dt><dd>Vue.js, React, Next.js, Tailwind CSS, Capacitor</dd></div>
-                    <div><dt>harnesses</dt><dd>Claude Code, Codex, Grok Build, Oh My Pi</dd></div>
-                    <div><dt>ai</dt><dd>MCP, OpenRouter</dd></div>
+                    <div><dt><span class="t">harnesses</span><span class="c">AI tools</span></dt><dd>Claude Code, Codex, Grok Build, Oh My Pi</dd></div>
+                    <div><dt><span class="t">ai</span><span class="c">AI</span></dt><dd>MCP, OpenRouter</dd></div>
                     <div><dt>testing</dt><dd>Playwright, Vitest, pytest</dd></div>
                 </dl>
             </div>
         </section>
 
         <section id="work">
-            <h2 aria-label="Selected work"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">ls work/</span></span></h2>
+            <h2 aria-label="Selected work"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">ls work/</span></span></span><span class="c">Selected work</span></h2>
             <p class="section-note">Four systems I designed and built at Instacart.</p>
             <ul class="work">
                 <li data-print>
@@ -110,7 +126,7 @@
         </section>
 
         <section id="impact">
-            <h2 aria-label="Impact"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">diff before after</span></span></h2>
+            <h2 aria-label="Impact"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">diff before after</span></span></span><span class="c">Impact</span></h2>
             <p class="section-note">Four things I made smaller. Bars are to scale, except 119M, which would be too thin to see.</p>
             <ul class="diffs">
                 <li class="diff" style="--after: 0.03472">
@@ -137,7 +153,7 @@
         </section>
 
         <section id="experience">
-            <h2 aria-label="Experience"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">git log --graph</span></span></h2>
+            <h2 aria-label="Experience"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">git log --graph</span></span></span><span class="c">Experience</span></h2>
             <div class="log-layout">
                 <div class="log-side" aria-hidden="true">
                     <p class="side-years" id="side-years">2024 - now</p>
@@ -216,7 +232,7 @@
         </section>
 
         <section id="education">
-            <h2 aria-label="Education"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat education.txt</span></span></h2>
+            <h2 aria-label="Education"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">cat education.txt</span></span></span><span class="c">Education</span></h2>
             <div class="degrees" data-print>
                 <div>
                     <p class="meta">2018 - 2020</p>
@@ -232,7 +248,7 @@
         </section>
 
         <section id="contact">
-            <h2 aria-label="Contact"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">./contact.sh</span></span></h2>
+            <h2 aria-label="Contact"><span class="t"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">./contact.sh</span></span></span><span class="c">Contact</span></h2>
             <div data-print>
                 <p class="email"><a href="mailto:contact@kanwargill.ca">contact@kanwargill.ca</a></p>
                 <ul class="links">
