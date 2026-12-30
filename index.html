@@ -87,32 +87,24 @@
             <p class="section-note">Four systems I designed and built at Instacart.</p>
             <ul class="work">
                 <li data-print>
-                    <p class="stat"><strong>20%+</strong> fewer manual overrides</p>
-                    <div>
-                        <h3>A catalog that corrects itself</h3>
-                        <p>When a barcode points to the wrong product, someone has to override it by hand. I led a platform that finds those mismatches, proposes corrections, and publishes only the ones that pass its checks. Those checks cut invalid suggestions by about 20%.</p>
-                    </div>
+                    <h3>Self-correcting catalog</h3>
+                    <p class="stat"><strong>20%+</strong> fewer manual fixes</p>
+                    <p>Finds wrong barcode matches and fixes the ones it can verify.</p>
                 </li>
                 <li data-print>
+                    <h3>Bans that stick</h3>
                     <p class="stat"><strong>~25 min</strong> to pull a wrong listing</p>
-                    <div>
-                        <h3>Bans that stick</h3>
-                        <p>Some wrong matches came back after every fix, because several pipelines could recreate them. I designed a ban that is recorded once and enforced in all of them, run as a Temporal workflow. In its first production run the wrong listing was gone in about 25 minutes, while the full rebuild took hours.</p>
-                    </div>
+                    <p>Blocks a bad match everywhere at once, so it stays gone.</p>
                 </li>
                 <li data-print>
+                    <h3>Meal packs and custom cakes</h3>
                     <p class="stat"><strong>3</strong> platforms: web, iOS, Android</p>
-                    <div>
-                        <h3>One product made of many</h3>
-                        <p>A meal pack is several real products sold as one. I wrote the design that assembles it when a shopper opens it, so it always reflects the live catalog. If a part doesn&rsquo;t match, it is left out instead of shown wrong.</p>
-                    </div>
+                    <p>Sells several products as one, always matching the live catalog.</p>
                 </li>
                 <li data-print>
+                    <h3>AI investigator</h3>
                     <p class="stat"><strong>1</strong> command to investigate</p>
-                    <div>
-                        <h3>An agent that can look but not touch</h3>
-                        <p>Tracing a bad match used to take someone who knew the tables. I built MCP tools for it, then a Claude skill that runs the whole investigation. It is read-only by design: the agent investigates, a person decides. Engineers outside my team use the tools too.</p>
-                    </div>
+                    <p>Traces a bad match for you. It can read data, never change it.</p>
                 </li>
             </ul>
         </section>
