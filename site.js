@@ -85,7 +85,8 @@
     const format = {
         time: (v) => (v >= 60 ? `${Math.round(v / 60)} min` : `${Math.round(v)} sec`),
         rows: (v) => (v >= 1000 ? `${Math.round(v / 1000)}B` : `${Math.round(v)}M`),
-        percent: (v) => `${Math.round(v)}%`
+        percent: (v) => `${Math.round(v)}%`,
+        count: (v) => (v >= 100 ? '100+' : `${Math.round(v)}`)
     };
 
     // Reveal a command one character at a time, with a caret riding along.

@@ -39,6 +39,7 @@
         </button>
         <nav class="nav-links" id="nav-links" aria-label="Main">
             <a href="#about">about</a>
+            <a href="#work">work</a>
             <a href="#impact">impact</a>
             <a href="#experience">experience</a>
             <a href="#education">education</a>
@@ -81,9 +82,44 @@
             </div>
         </section>
 
+        <section id="work">
+            <h2 aria-label="Selected work"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">ls work/</span></span></h2>
+            <p class="section-note">Four systems I designed and built at Instacart.</p>
+            <ul class="work">
+                <li data-print>
+                    <p class="stat"><strong>20%+</strong> fewer manual overrides</p>
+                    <div>
+                        <h3>A catalog that corrects itself</h3>
+                        <p>When a barcode points to the wrong product, someone has to override it by hand. I led a platform that finds those mismatches, proposes corrections, and publishes only the ones that pass its checks. Those checks cut invalid suggestions by about 20%.</p>
+                    </div>
+                </li>
+                <li data-print>
+                    <p class="stat"><strong>~25 min</strong> to pull a wrong listing</p>
+                    <div>
+                        <h3>Bans that stick</h3>
+                        <p>Some wrong matches came back after every fix, because several pipelines could recreate them. I designed a ban that is recorded once and enforced in all of them, run as a Temporal workflow. In its first production run the wrong listing was gone in about 25 minutes, while the full rebuild took hours.</p>
+                    </div>
+                </li>
+                <li data-print>
+                    <p class="stat"><strong>3</strong> platforms: web, iOS, Android</p>
+                    <div>
+                        <h3>One product made of many</h3>
+                        <p>A meal pack is several real products sold as one. I wrote the design that assembles it when a shopper opens it, so it always reflects the live catalog. If a part doesn&rsquo;t match, it is left out instead of shown wrong.</p>
+                    </div>
+                </li>
+                <li data-print>
+                    <p class="stat"><strong>1</strong> command to investigate</p>
+                    <div>
+                        <h3>An agent that can look but not touch</h3>
+                        <p>Tracing a bad match used to take someone who knew the tables. I built MCP tools for it, then a Claude skill that runs the whole investigation. It is read-only by design: the agent investigates, a person decides. Engineers outside my team use the tools too.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
         <section id="impact">
             <h2 aria-label="Impact"><span class="prompt" aria-hidden="true">$</span><span class="type"><span class="type-text">diff before after</span></span></h2>
-            <p class="section-note">Three things I made smaller. Bars are to scale, except 119M, which would be too thin to see.</p>
+            <p class="section-note">Four things I made smaller. Bars are to scale, except 119M, which would be too thin to see.</p>
             <ul class="diffs">
                 <li class="diff" style="--after: 0.03472">
                     <h3>Barcode matching job <span>Instacart</span></h3>
@@ -94,6 +130,11 @@
                     <h3>Rows processed by one query <span>Instacart</span></h3>
                     <div class="bar before"><span class="sign" aria-hidden="true">-</span><span class="track"><i></i></span><span class="value"><span class="sr">Before: </span>100B+</span></div>
                     <div class="bar after"><span class="sign" aria-hidden="true">+</span><span class="track"><i></i></span><span class="value"><span class="sr">After: </span><span data-count="100000,119" data-format="rows">119M</span></span></div>
+                </li>
+                <li class="diff" style="--after: 0.02">
+                    <h3>Database queries per cleanup <span>Instacart</span></h3>
+                    <div class="bar before"><span class="sign" aria-hidden="true">-</span><span class="track"><i></i></span><span class="value"><span class="sr">Before: </span>100+</span></div>
+                    <div class="bar after"><span class="sign" aria-hidden="true">+</span><span class="track"><i></i></span><span class="value"><span class="sr">After: </span><span data-count="100,2" data-format="count">2</span></span></div>
                 </li>
                 <li class="diff" style="--after: 0.3">
                     <h3>Push-to-deploy time <span>TD Bank</span></h3>
